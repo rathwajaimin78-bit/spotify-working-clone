@@ -1,7 +1,7 @@
 * {
     margin: 0;
     padding: 0;
-    /* font-size: 20px; */
+
     font-family: sans-serif;
 
     scrollbar-width: none;
@@ -61,7 +61,7 @@ main {
     font-weight: 550;
     font-family: sans-serif;
 
-    
+
 }
 
 
@@ -79,12 +79,12 @@ main {
 .right {
     width: 75vw;
     height: 90vh;
-    background-color: #0a0a0a;
+    background-color: #0c0c0c;
     margin-top: 10px;
     margin-right: 10px;
 
     position: relative;
-   
+
 }
 
 .button {
@@ -114,7 +114,7 @@ main {
 
 
 .more :hover {
-font-size: 1.1rem;
+    font-size: 1.1rem;
     opacity: 0.9;
 
 }
@@ -330,12 +330,122 @@ footer div a {
 }
 
 
-.playbar{
+.playbar {
 
     position: absolute;
     bottom: 0px;
-    width: 100%;
-    height: 6vh;
+    width: 99%;
+    height: 8vh;
+    padding: 10px;
 
-    background-color: #535353;
+    background-color: #000000;
+
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
 }
+
+.song {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    padding: 10px;
+}
+
+.song img {
+    width: 64px;
+    height: 64px;
+    border-radius: 0.3rem;
+}
+
+.song-info {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.name {
+    font-size: 16px;
+    font-weight: 400;
+    text-overflow: ellipsis;
+}
+
+.artiest {
+    font-size: 12px;
+    font-weight: 300;
+    color: #aaa8a8;
+
+    text-overflow: ellipsis;
+}
+
+
+.play-control {
+    display: flex;
+    flex-direction: column;
+}
+
+.song-control {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+
+}
+
+.song-control>button {
+
+
+    border-radius: 50%;
+    padding: 10px;
+    background-color: #00000000;
+
+    border: none;
+
+}
+
+.song-control :hover {
+    background-color: #222222;
+}
+
+.song-control>button>img {
+    height: 25px;
+    width: 25px;
+
+}
+
+
+
+.extra-control {
+    display: flex;
+}
+
+.volume-control {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px;
+}
+
+.volume-control :hover {
+    background-color: #222222;
+}
+
+.volume-control>button {
+
+
+    border-radius: 50%;
+    padding: 10px;
+    background-color: #000000;
+
+    border: none;
+
+}
+
+.volume-control>button>img {
+    width: 20px;
+    height: 20px;
+}
+
+.seek-bar {}
