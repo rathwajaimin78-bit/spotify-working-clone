@@ -169,6 +169,10 @@ main {
 
 }
 
+.playlist ul :hover {
+    background-color: #3b3b3b;
+}
+
 .Library .logo {
     width: 100%;
     margin: 10px;
@@ -196,6 +200,7 @@ main {
 
 }
 
+
 .Library .logo ul li img {
     height: 35px;
 
@@ -203,8 +208,9 @@ main {
 
 .playlist ul {
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     flex-direction: column;
+
     gap: 10px;
 
     padding: 0 14px;
@@ -212,10 +218,58 @@ main {
 
 }
 
-.playlist ul li {
-    list-style-type: decimal;
+.playlist {
+    width: 100%;
+}
+
+.playlist li {
+    width: 100%;
+}
+
+.item {
+    display: flex;
+    align-items: center;
+    flex-direction: row;
+    justify-content: space-between;
+
 
 }
+
+
+.list-play {
+    background-color: #22cf22;
+    width: 30px;
+    height: 30px;
+    padding: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    position: relative;
+    border-radius: 50%;
+
+
+    opacity: 1;
+    /* transition: all 1s ease-in-out; */
+
+
+}
+
+.list-play :hover {
+    background-color: #22cf22 !important;
+}
+
+.play-img {
+    width: 28px !important;
+    height: 28px !important;
+    background-color: #22cf22 !important;
+}
+
+
+
+
+
+
 
 
 footer {
@@ -229,6 +283,7 @@ footer {
 footer div a {
     color: #535353;
 }
+
 
 
 
@@ -351,6 +406,10 @@ footer div a {
 }
 
 
+
+
+
+
 .playbar {
 
     position: absolute;
@@ -370,7 +429,7 @@ footer div a {
 .song {
     display: flex;
     align-items: center;
-    justify-content: center;
+    justify-content: flex-start;
     gap: 20px;
     padding: 10px;
 }
@@ -379,6 +438,7 @@ footer div a {
     width: 64px;
     height: 64px;
     border-radius: 0.3rem;
+    background-color: #262626;
 }
 
 .song-info {
@@ -391,6 +451,7 @@ footer div a {
     font-size: 16px;
     font-weight: 400;
     text-overflow: ellipsis;
+    width: 260px;
 }
 
 .artiest {
