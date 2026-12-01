@@ -76,6 +76,8 @@ main {
     gap: 10px;
 }
 
+
+
 .right {
     width: 75vw;
     height: 90vh;
@@ -159,10 +161,11 @@ main {
 
     background-color: #121212;
     border-radius: 6px;
-    padding: 6px;
+    padding: 10px;
     min-height: 75%;
     display: flex;
     flex-direction: column;
+    align-items: flex-start;
 
 }
 
@@ -195,6 +198,22 @@ main {
 
 .Library .logo ul li img {
     height: 35px;
+
+}
+
+.playlist ul {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    gap: 10px;
+
+    padding: 0 14px;
+
+
+}
+
+.playlist ul li {
+    list-style-type: decimal;
 
 }
 
