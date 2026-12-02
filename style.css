@@ -231,6 +231,8 @@ main {
     align-items: center;
     flex-direction: row;
     justify-content: space-between;
+    padding: 10px;
+    border-radius: 0.5rem;
 
 
 }
@@ -426,6 +428,10 @@ footer div a {
     align-items: center;
 }
 
+.playbar button {
+    cursor: pointer;
+}
+
 .song {
     display: flex;
     align-items: center;
@@ -466,15 +472,44 @@ footer div a {
 .play-control {
     display: flex;
     flex-direction: column;
+    align-items: center;
+    gap: 10px;
 }
 
 .song-control {
     display: flex;
-    align-items: center;
     gap: 10px;
+}
 
+
+
+.seek-bar {
+    height: 3px;
+    width: 50%;
+    border-radius: 10px;
+    position: absolute;
+    bottom: 10px;
+    background-color: white;
+    margin: 6px;
+    overflow: visible;
+    cursor: pointer;
 
 }
+
+.circle {
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+
+    position: relative;
+    bottom: 6px;
+    left: 0%;
+
+    background-color: rgb(255, 255, 255);
+    transition: left 0.5s;
+}
+
+
 
 .song-control>button {
 
@@ -501,6 +536,8 @@ footer div a {
 
 .extra-control {
     display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .volume-control {
@@ -530,4 +567,7 @@ footer div a {
     height: 20px;
 }
 
-.seek-bar {}
+.time{
+    font-family: sans-serif;
+    font-weight: 500;
+}

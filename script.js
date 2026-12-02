@@ -1,6 +1,17 @@
 console.log("javaScript initialized");
 
 
+let current_song = new Audio();
+
+// geting controls
+let play_button = document.getElementById("play-pause");
+let previous = document.getElementById("previous");
+let next = document.getElementById("next");
+
+
+
+let play_img = play_button.firstElementChild
+
 
 async function getsongs() {
     let a = await fetch("http://127.0.0.1:3000/songs/")
@@ -19,9 +30,10 @@ async function getsongs() {
     for (let index = 0; index < as.length; index++) {
         const element = as[index];
         if (element.href.endsWith(".mp3")) {
-            songs.push(element.href.split("songs%5")[1])
+            songs.push(element.href.split("songs%5")[1].replace("C", ""))
         }
     }
+
 
 
     return songs;
@@ -31,10 +43,53 @@ async function getsongs() {
 
 }
 
+
+async function play_music(track, pause = false) {
+
+    current_song.src = "/songs/" + track;
+
+    if (!pause) {
+        play_img.src = "asstes/pause.svg";
+        current_song.play()
+
+    }
+
+
+    console.log(current_song.src);
+
+
+    document.getElementById("playing_song_name").innerHTML = `${decodeURI(track).replaceAll(".mp3")}`;
+    document.getElementById("time").innerHTML = "00:00 / 00:00";
+
+
+
+
+
+}
+
+
+
+function secondsTotimrformat(seconds) {
+    if (isNaN(seconds) || seconds < 0) {
+        return "Invalid input";
+    }
+    const minutes = Math.floor(seconds / 60);
+    const remainingSeconds = Math.floor(seconds % 60);
+
+    const formattedMinutes = String(minutes).padStart(2, '0');
+    const formattedSeconds = String(remainingSeconds).padStart(2, '0');
+
+    return `${formattedMinutes} : ${formattedSeconds}`;
+
+}
 async function main() {
+
+
 
     // get all songs for sarver
     let songs = await getsongs();
+    play_music(songs[0], true);
+
     console.log("songs :", songs);
 
 
@@ -43,7 +98,7 @@ async function main() {
 
     for (const song of songs) {
 
-        // song_list.innerHTML = song_list.innerHTML + `<li> ${song.replaceAll("-"," ").replaceAll(".mp3","")} </li>`;
+
 
         let name = "";
         if (song.includes("%20")) {
@@ -52,38 +107,66 @@ async function main() {
         }
         else if (song.includes("-")) {
 
-            name = song.replaceAll("-", " ").replaceAll(".mp3", "");
+            name = song.replaceAll(".mp3", "");
         }
 
-        let card = `<li><div class="item"><div class= "song boder"><img src="asstes/music.svg" alt=""> <div class="song-info"><div class="name">${name}</div><div class="artiest">Udit Narayan,Alka Yagnik</div></div></div><div class="list-play boder "><img class ="play-img" src="asstes/play.svg" alt=""></div></div></li>` ;
+        let card = `<li><div class="item"><div class= "song boder"><img src="asstes/music.svg" alt=""> <div class="song-info"><div class="name">${name}</div><div class="artiest">Udit Narayan,Alka Yagnik</div></div></div><div class="list-play boder "><img class ="play-img" src="asstes/play.svg" alt="play"></div></div></li>`;
 
-        song_list.innerHTML = song_list.innerHTML + card ;
+        song_list.innerHTML = song_list.innerHTML + card;
     }
 
 
+    // adding event listener to list song
+    Array.from(document.querySelector(".playlist").getElementsByTagName("li")).forEach(e => {
 
+        e.addEventListener("click", element => {
 
-    // geting controls
-    let play_button = document.getElementsByClassName("play-pause");
-    let previous = document.getElementsByClassName("previous");
-    let next = document.getElementsByClassName("next");
-
-
-
-    // play song
-
-    // play_button.addEventListener("click", () => {
-    //     var audio = new Audio(songs[0]);
-    //     audio.play();
-    // })
+            let music = (e.getElementsByTagName("div")[0].getElementsByTagName("div")[0].getElementsByTagName("div")[0].firstElementChild.innerHTML)
 
 
 
-    // audio.addEventListener("loadeddata", ()=>{
+            play_music(music);
+        })
 
-    //     console.log(audio.duration , audio.currentSrc);
+    })
 
-    // });
+
+
+
+
+
+
+    play_button.addEventListener("click", () => {
+        if (current_song.paused) {
+            current_song.play()
+            play_img.src = "asstes/pause.svg";
+        }
+        else {
+            current_song.pause()
+            play_img.src = "asstes/play-button.svg";
+        }
+    })
+
+    // time update event
+    current_song.addEventListener("timeupdate", () => {
+        console.log(current_song.currentTime, current_song.duration);
+        document.getElementById("time").innerHTML = `${secondsTotimrformat(current_song.currentTime)} / ${secondsTotimrformat(current_song.duration)}`;
+
+
+        document.querySelector(".circle").style.left = (current_song.currentTime / current_song.duration) * 100 + "%";
+
+        // adding seekbar functionality 
+        document.querySelector(".seek-bar").addEventListener("click",e=>{
+            console.log(e);
+            
+        })
+
+
+    })
+
+
+
+
 
 }
 

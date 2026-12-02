@@ -69,7 +69,7 @@
                 <div class="playlist">
                     <ul>
 
-                      
+
                     </ul>
 
                 </div>
@@ -139,7 +139,7 @@
                     <img src="asstes/music.svg" alt="">
 
                     <div class="song-info">
-                        <div class="name">Mera Mann</div>
+                        <div id="playing_song_name" class="name">Mera Mann</div>
                         <div class="artiest">Udit Narayan,Alka Yagnik</div>
                     </div>
                 </div>
@@ -147,15 +147,20 @@
 
                 <div class="play-control boder">
                     <div class="song-control">
-                        <button class="previous"><img src="asstes/previous-button.svg" alt=""></button>
-                        <button class="play-pause"><img src="asstes/play-button.svg" alt=""></button>
-                        <button class="next"><img src="asstes/next-button.svg" alt=""></button>
+                        <button id="previous" class="previous"><img src="asstes/previous-button.svg" alt=""></button>
+                        <button id="play-pause" class="play-pause"><img src="asstes/play-button.svg" alt=""></button>
+                        <button id="next" class="next"><img src="asstes/next-button.svg" alt=""></button>
                     </div>
-                    <div class="seek-bar"></div>
+                    <div id="seekbar" class="seek-bar">
+                        <div class="circle"></div>
+                    </div>
+
                 </div>
 
 
                 <div class="extra-control boder">
+
+                    <div id="time" class="time"></div>
                     <div class="volume-control">
                         <button>
                             <img src="asstes/sound.svg" alt="">
