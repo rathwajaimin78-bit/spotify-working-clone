@@ -46,7 +46,10 @@ async function getsongs() {
 
 async function play_music(track, pause = false) {
 
-    current_song.src = "/songs/" + track;
+    current_song.src = "/songs/" + track ;
+
+    console.log(current_song.src);
+
 
     if (!pause) {
         play_img.src = "asstes/pause.svg";
@@ -149,23 +152,43 @@ async function main() {
 
     // time update event
     current_song.addEventListener("timeupdate", () => {
-        console.log(current_song.currentTime, current_song.duration);
+        // console.log(current_song.currentTime, current_song.duration);
         document.getElementById("time").innerHTML = `${secondsTotimrformat(current_song.currentTime)} / ${secondsTotimrformat(current_song.duration)}`;
 
 
         document.querySelector(".circle").style.left = (current_song.currentTime / current_song.duration) * 100 + "%";
 
-        // adding seekbar functionality 
-        document.querySelector(".seek-bar").addEventListener("click",e=>{
-            console.log(e);
-            
-        })
 
 
     })
 
 
 
+    // adding seekbar functionality 
+    document.querySelector(".seek-bar").addEventListener("click", e => {
+        // console.log(e);
+        let progress = ((e.offsetX / e.target.getBoundingClientRect().width) * 100);
+        document.querySelector(".circle").style.left = progress + "%";
+        current_song.currentTime = ((current_song.duration) * progress) / 100
+
+
+    })
+
+
+
+
+    document.getElementById("list-open").addEventListener("click", ()=>{
+
+        document.querySelector(".left").style.left = "0%";
+
+    })
+
+
+    document.getElementById("list-close").addEventListener("click", ()=>{
+
+        document.querySelector(".left").style.left = "-100%";
+
+    })
 
 
 }
