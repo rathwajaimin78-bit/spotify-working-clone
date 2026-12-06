@@ -34,7 +34,7 @@ nav {
 
 
 nav img {
-    height: 30px;
+    height: 40px;
 
 }
 
@@ -131,6 +131,7 @@ main {
     border-radius: 6px;
     padding: 8px;
     height: 80px;
+    flex-shrink: 0;
 }
 
 .Home .logo ul {
@@ -140,6 +141,7 @@ main {
     align-items: flex-start;
     justify-content: center;
     gap: 15px;
+
 
 }
 
@@ -156,6 +158,7 @@ main {
 
 .Home .logo ul li img {
     height: 25px;
+
 
 }
 
@@ -582,7 +585,7 @@ footer div a {
 .sidebar {
     display: none;
     width: 40px;
-    height: 100vh;
+    height: 78vh;
     padding: 20px 10px 10px;
     background-color: #0a0a0a;
     flex-direction: column;
@@ -597,9 +600,11 @@ footer div a {
 }
 
 #list-close {
-    width: 34px;
+    width: 30px;
     margin-top: 10px;
     display: none;
+    margin-left: 10px;
+    flex-shrink: 0;
 }
 
 
@@ -611,6 +616,7 @@ footer div a {
         left: -100%;
         z-index: 2;
         width: 40vw;
+        max-height: 79vh;
     }
 
     .right {
@@ -626,5 +632,110 @@ footer div a {
         display: block;
     }
 
+    .name {
+        font-size: 13px;
+    }
 
+
+}
+
+@media only screen and (max-width : 950px) {
+    .left {
+        width: 92vw;
+    }
+
+    .playbar {
+        position: fixed;
+        left: -10px;
+        height: 10vh;
+    }
+
+ 
+
+    .song-control>button {
+        padding: 8px;
+    }
+
+    .song-control>button>img {
+        width: 20px;
+        height: 20px;
+    }
+
+ 
+
+    .playlist ul {
+        padding: 0px;
+    }
+
+    .playbar .song-info {
+        width: 150px;
+        padding: 8px 0px 8px;
+    }
+
+}
+
+@media only screen and (max-width : 600px) {
+    .left {
+        width: 92vw;
+    }
+
+    .playbar {
+        position: fixed;
+        left: -10px;
+        height: 10vh;
+    }
+
+    .time {
+        font-size: 11px;
+    }
+
+    .song-control {
+        gap: 0px;
+    }
+
+    .song-control>button {
+        padding: 8px;
+    }
+
+    .song-control>button>img {
+        width: 20px;
+        height: 20px;
+    }
+
+    .playbar .song img {
+        width: 35px;
+        height: 35px;
+        display: none;
+    }
+
+    .playlist ul {
+        padding: 0px;
+    }
+
+    .playbar .song-info {
+        width: 150px;
+        padding: 8px 0px 8px;
+    }
+
+    .extra-control {
+        padding-left: 10px;
+    }
+
+    .volume-control {
+        padding: 0px;
+    }
+
+    .volume-control>button {
+        display: flex;
+        padding: 4px;
+    }
+
+    .volume-control>button>img {
+        width: 25px;
+        height: 25px;
+    }
+
+    .artiest {
+        font-size: 9px;
+    }
 }

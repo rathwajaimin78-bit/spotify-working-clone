@@ -46,7 +46,7 @@ async function getsongs() {
 
 async function play_music(track, pause = false) {
 
-    current_song.src = "/songs/" + track ;
+    current_song.src = "/songs/" + track + ".mp3";
 
     console.log(current_song.src);
 
@@ -61,7 +61,7 @@ async function play_music(track, pause = false) {
     console.log(current_song.src);
 
 
-    document.getElementById("playing_song_name").innerHTML = `${decodeURI(track).replaceAll(".mp3")}`;
+    document.getElementById("playing_song_name").innerHTML = `${decodeURI(track).replaceAll(".mp3", "")}`;
     document.getElementById("time").innerHTML = "00:00 / 00:00";
 
 
@@ -91,7 +91,9 @@ async function main() {
 
     // get all songs for sarver
     let songs = await getsongs();
-    play_music(songs[0], true);
+    // console.log(songs[0]);
+
+    play_music(songs[0].replaceAll(".mp3", ""), true);
 
     console.log("songs :", songs);
 
@@ -177,21 +179,45 @@ async function main() {
 
 
 
-    document.getElementById("list-open").addEventListener("click", ()=>{
+    document.getElementById("list-open").addEventListener("click", () => {
 
         document.querySelector(".left").style.left = "0%";
 
     })
 
 
-    document.getElementById("list-close").addEventListener("click", ()=>{
+    document.getElementById("list-close").addEventListener("click", () => {
 
         document.querySelector(".left").style.left = "-100%";
 
     })
 
+    document.getElementById("sound").addEventListener("click", () => {
+
+        let current_volume = current_song.volume;
+        console.log(document.getElementById("sound").getElementsByTagName("img")[0].src);
+
+        if (current_volume == 0) {
+            document.getElementById("sound").getElementsByTagName("img")[0].src = "asstes/sound.svg";
+            current_song.volume = 1;
+        } else {
+            document.getElementById("sound").getElementsByTagName("img")[0].src = "asstes/muted.svg";
+            current_song.volume = 0;
+
+        }
+
+    })
+
+
+    if (screen.width < 780) {
+        document.getElementById("search").outerHTML = ""
+        document.getElementById("home-icone").src = "asstes/search-icon.svg"
+        console.log(document.getElementById("home-icone"));
+
+    }
+
 
 }
 
 
-main()
+main()  
