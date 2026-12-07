@@ -2,6 +2,7 @@ console.log("javaScript initialized");
 
 
 let current_song = new Audio();
+let songs;
 
 // geting controls
 let play_button = document.getElementById("play-pause");
@@ -44,8 +45,9 @@ async function getsongs() {
 }
 
 
-async function play_music(track, pause = false) {
+async function play_music(Track, pause = false) {
 
+    let track = Track.replace(".mp3", "");
     current_song.src = "/songs/" + track + ".mp3";
 
     console.log(current_song.src);
@@ -74,7 +76,7 @@ async function play_music(track, pause = false) {
 
 function secondsTotimrformat(seconds) {
     if (isNaN(seconds) || seconds < 0) {
-        return "Invalid input";
+        return "00:00";
     }
     const minutes = Math.floor(seconds / 60);
     const remainingSeconds = Math.floor(seconds % 60);
@@ -90,10 +92,10 @@ async function main() {
 
 
     // get all songs for sarver
-    let songs = await getsongs();
+    songs = await getsongs();
     // console.log(songs[0]);
 
-    play_music(songs[0].replaceAll(".mp3", ""), true);
+    play_music(songs[0], true);
 
     console.log("songs :", songs);
 
@@ -207,6 +209,43 @@ async function main() {
         }
 
     })
+
+
+
+    document.getElementById("previous").addEventListener("click", () => {
+
+        console.log("previous");
+        let index = songs.indexOf(current_song.src.split("/").slice(-1)[0])
+
+        if ((index - 1) >= 0) {
+
+            play_music(songs[(index - 1)])
+            console.log(index);
+
+
+        }
+
+
+
+    })
+
+
+
+    document.getElementById("next").addEventListener("click", () => {
+
+        console.log("next");
+
+        let index = songs.indexOf(current_song.src.split("/").slice(-1)[0])
+
+
+        if ((index + 1) > length) {
+
+            play_music(songs[(index + 1)])
+            console.log(index);
+        }
+
+    })
+
 
 
     if (screen.width < 780) {

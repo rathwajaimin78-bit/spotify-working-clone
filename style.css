@@ -578,6 +578,7 @@ footer div a {
 .time {
     font-family: sans-serif;
     font-weight: 500;
+  
 }
 
 
@@ -650,7 +651,7 @@ footer div a {
         height: 10vh;
     }
 
- 
+
 
     .song-control>button {
         padding: 8px;
@@ -661,7 +662,7 @@ footer div a {
         height: 20px;
     }
 
- 
+
 
     .playlist ul {
         padding: 0px;
@@ -682,8 +683,16 @@ footer div a {
     .playbar {
         position: fixed;
         left: -10px;
-        height: 10vh;
+        height: 15vh;
+        padding: 10px;
+        flex-direction: column;
+
     }
+
+    .song{
+        padding: 2px;
+    }
+
 
     .time {
         font-size: 11px;
@@ -705,7 +714,7 @@ footer div a {
     .playbar .song img {
         width: 35px;
         height: 35px;
-        display: none;
+
     }
 
     .playlist ul {
@@ -738,4 +747,15 @@ footer div a {
     .artiest {
         font-size: 9px;
     }
+
+    .extra-control{
+        margin-bottom: 14px;
+        gap: 15px;
+    }
+
+    .nav img {
+    height: 30px;
+}
+
+   
 }
