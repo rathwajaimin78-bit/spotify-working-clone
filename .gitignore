@@ -7,11 +7,11 @@
 *.wmv
 *.m4v
 
-*.svg
+# *.svg
 *.jpg
 *.jpeg
 *.png
-*.webp
+# *.webp
 
 
 
