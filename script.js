@@ -3,6 +3,7 @@ console.log("javaScript initialized");
 
 let current_song = new Audio();
 let songs;
+let current_folder;
 
 // geting controls
 let play_button = document.getElementById("play-pause");
@@ -14,8 +15,9 @@ let next = document.getElementById("next");
 let play_img = play_button.firstElementChild
 
 
-async function getsongs() {
-    let a = await fetch("http://127.0.0.1:3000/songs/")
+async function getsongs(folder) {
+    current_folder = folder;
+    let a = await fetch(`http://127.0.0.1:3000/songs/${current_folder}/`)
     let respons = await a.text()
 
 
@@ -31,7 +33,9 @@ async function getsongs() {
     for (let index = 0; index < as.length; index++) {
         const element = as[index];
         if (element.href.endsWith(".mp3")) {
-            songs.push(element.href.split("songs%5")[1].replace("C", ""))
+            // console.log(element.href.split(`${current_folder}%5`)[1]);
+
+            songs.push(element.href.split(`${current_folder}%5`)[1].replace("C", ""))
         }
     }
 
@@ -48,9 +52,8 @@ async function getsongs() {
 async function play_music(Track, pause = false) {
 
     let track = Track.replace(".mp3", "");
-    current_song.src = "/songs/" + track + ".mp3";
+    current_song.src = `songs/${current_folder}/` + track + ".mp3";
 
-    console.log(current_song.src);
 
 
     if (!pause) {
@@ -60,7 +63,6 @@ async function play_music(Track, pause = false) {
     }
 
 
-    console.log(current_song.src);
 
 
     document.getElementById("playing_song_name").innerHTML = `${decodeURI(track).replaceAll(".mp3", "")}`;
@@ -92,8 +94,8 @@ async function main() {
 
 
     // get all songs for sarver
-    songs = await getsongs();
-    // console.log(songs[0]);
+    songs = await getsongs("play_list");
+
 
     play_music(songs[0], true);
 
@@ -156,7 +158,7 @@ async function main() {
 
     // time update event
     current_song.addEventListener("timeupdate", () => {
-        // console.log(current_song.currentTime, current_song.duration);
+
         document.getElementById("time").innerHTML = `${secondsTotimrformat(current_song.currentTime)} / ${secondsTotimrformat(current_song.duration)}`;
 
 
@@ -170,7 +172,7 @@ async function main() {
 
     // adding seekbar functionality 
     document.querySelector(".seek-bar").addEventListener("click", e => {
-        // console.log(e);
+
         let progress = ((e.offsetX / e.target.getBoundingClientRect().width) * 100);
         document.querySelector(".circle").style.left = progress + "%";
         current_song.currentTime = ((current_song.duration) * progress) / 100
@@ -193,18 +195,18 @@ async function main() {
         document.querySelector(".left").style.left = "-100%";
 
     })
-
+    // muted and unmuted 
     document.getElementById("sound").addEventListener("click", () => {
 
         let current_volume = current_song.volume;
-        console.log(document.getElementById("sound").getElementsByTagName("img")[0].src);
 
-        if (current_volume == 0) {
-            document.getElementById("sound").getElementsByTagName("img")[0].src = "asstes/sound.svg";
-            current_song.volume = 1;
-        } else {
+
+        if (current_volume != 0) {
             document.getElementById("sound").getElementsByTagName("img")[0].src = "asstes/muted.svg";
             current_song.volume = 0;
+        } else {
+            document.getElementById("sound").getElementsByTagName("img")[0].src = "asstes/sound.svg";
+            current_song.volume = 1;
 
         }
 
@@ -220,7 +222,7 @@ async function main() {
         if ((index - 1) >= 0) {
 
             play_music(songs[(index - 1)])
-            console.log(index);
+
 
 
         }
@@ -241,7 +243,7 @@ async function main() {
         if ((index + 1) > length) {
 
             play_music(songs[(index + 1)])
-            console.log(index);
+
         }
 
     })
@@ -251,9 +253,25 @@ async function main() {
     if (screen.width < 780) {
         document.getElementById("search").outerHTML = ""
         document.getElementById("home-icone").src = "asstes/search-icon.svg"
-        console.log(document.getElementById("home-icone"));
+
 
     }
+
+    document.getElementById("soundbar").addEventListener("change", (e) => {
+        console.log("setting volume :", e.target.value, "%");
+        current_song.volume = (e.target.value) / 100
+
+
+
+    })
+
+
+    document.getElementsByClassName("song_card").forEach(e => {
+        e.addEventListener("click", async item => {
+            songs = await getsongs(`songe/${item.dataset.folder}`);
+
+        })
+    });
 
 
 }
