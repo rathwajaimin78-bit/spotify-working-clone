@@ -263,7 +263,7 @@ async function main() {
 
 
 
-    })
+    }) 
 
 
     document.getElementsByClassName("song_card").forEach(e => {
