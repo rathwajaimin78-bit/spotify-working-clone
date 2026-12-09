@@ -408,7 +408,7 @@ footer div a {
 
     opacity: var(--a);
     bottom: var(--b);
-    transition: all 1s cubic-bezier(0, 0, 0.33, 1.1);
+    transition: all 0.7s cubic-bezier(0, 0, 0.33, 1.1);
 
 
 }

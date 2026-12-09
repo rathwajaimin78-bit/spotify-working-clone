@@ -28,7 +28,7 @@ async function getsongs(folder) {
 
 
 
-    let songs = [];
+    songs = [];
 
     for (let index = 0; index < as.length; index++) {
         const element = as[index];
@@ -41,8 +41,48 @@ async function getsongs(folder) {
 
 
 
-    return songs;
 
+    // song loding on playlist
+    let song_list = document.querySelector(".playlist").getElementsByTagName("ul")[0];
+    song_list.innerHTML = ""
+
+    for (const song of songs) {
+
+
+
+        let name = "";
+        if (song.includes("%20")) {
+
+            name = song.replaceAll("%20", " ").replaceAll(".mp3", "");
+        }
+        else if (song.includes("-")) {
+
+            name = song.replaceAll(".mp3", "");
+        }
+
+        let card = `<li><div class="item"><div class= "song boder"><img src="asstes/music.svg" alt=""> <div class="song-info"><div class="name">${name}</div><div class="artiest">song</div></div></div><div class="list-play boder "><img class ="play-img" src="asstes/play.svg" alt="play"></div></div></li>`;
+
+        song_list.innerHTML = song_list.innerHTML + card;
+
+
+
+
+    }
+
+
+    // adding event listener to list song
+    Array.from(document.querySelector(".playlist").getElementsByTagName("li")).forEach(e => {
+
+        e.addEventListener("click", element => {
+
+            let music = (e.getElementsByTagName("div")[0].getElementsByTagName("div")[0].getElementsByTagName("div")[0].firstElementChild.innerHTML)
+
+
+
+            play_music(music);
+        })
+
+    })
 
 
 
@@ -89,56 +129,85 @@ function secondsTotimrformat(seconds) {
     return `${formattedMinutes} : ${formattedSeconds}`;
 
 }
+
+
+async function display_albums() {
+
+    let a = await fetch(`http://127.0.0.1:3000/songs/`)
+    let respons = await a.text();
+    let div = document.createElement("div");
+    div.innerHTML = respons;
+    let anchors = div.getElementsByTagName("a")
+
+    let array = Array.from(anchors);
+    for (let index = 0; index < array.length; index++) {
+        const e = array[index];
+
+
+        if (e.href.includes("songs%5C")) {
+
+            let folder = e.href.split("songs%5C")[1].replaceAll("/", "");
+
+
+            //get metadata form folder
+            let a = await fetch(`http://127.0.0.1:3000/songs/${folder}/info.json`)
+            let respons = await a.json();
+
+
+
+
+
+            // make albums cards
+
+            let card = `<div data-folder=${folder} class="song_card boder"><img src="/songs/${folder}/img.jpg" alt=""><div class="play"><img src="asstes/play.svg" alt=""></div><div class="info"><h3 class="song_name">${respons.title}</h3><h5 class="artiest_name">${respons.description}</h5></div></div>`
+
+            document.getElementsByClassName("list")[0].innerHTML = document.getElementsByClassName("list")[0].innerHTML + card;
+
+        }
+    }
+
+    //loade playlist
+    let song_lib = Array.from(document.getElementsByClassName("song_card"))
+
+
+    for (let index = 0; index < song_lib.length; index++) {
+        const e = song_lib[index];
+
+        e.addEventListener("click", async item => {
+
+
+            songs = await getsongs(`${item.currentTarget.dataset.folder}`);
+            console.log(songs);
+
+
+
+
+
+
+        })
+    }
+    console.log(songs);
+
+
+}
+
 async function main() {
 
 
 
     // get all songs for sarver
-    songs = await getsongs("play_list");
+    await getsongs("play_list");
+
+
+
 
 
     play_music(songs[0], true);
 
     console.log("songs :", songs);
 
-
-    // song loding on playlist
-    let song_list = document.querySelector(".playlist").getElementsByTagName("ul")[0];
-
-    for (const song of songs) {
-
-
-
-        let name = "";
-        if (song.includes("%20")) {
-
-            name = song.replaceAll("%20", " ").replaceAll(".mp3", "");
-        }
-        else if (song.includes("-")) {
-
-            name = song.replaceAll(".mp3", "");
-        }
-
-        let card = `<li><div class="item"><div class= "song boder"><img src="asstes/music.svg" alt=""> <div class="song-info"><div class="name">${name}</div><div class="artiest">Udit Narayan,Alka Yagnik</div></div></div><div class="list-play boder "><img class ="play-img" src="asstes/play.svg" alt="play"></div></div></li>`;
-
-        song_list.innerHTML = song_list.innerHTML + card;
-    }
-
-
-    // adding event listener to list song
-    Array.from(document.querySelector(".playlist").getElementsByTagName("li")).forEach(e => {
-
-        e.addEventListener("click", element => {
-
-            let music = (e.getElementsByTagName("div")[0].getElementsByTagName("div")[0].getElementsByTagName("div")[0].firstElementChild.innerHTML)
-
-
-
-            play_music(music);
-        })
-
-    })
-
+    //display albums
+    display_albums()
 
 
 
@@ -204,9 +273,11 @@ async function main() {
         if (current_volume != 0) {
             document.getElementById("sound").getElementsByTagName("img")[0].src = "asstes/muted.svg";
             current_song.volume = 0;
+            document.getElementById("soundbar").value = 0;
         } else {
             document.getElementById("sound").getElementsByTagName("img")[0].src = "asstes/sound.svg";
             current_song.volume = 1;
+            document.getElementById("soundbar").value = 50;
 
         }
 
@@ -217,7 +288,10 @@ async function main() {
     document.getElementById("previous").addEventListener("click", () => {
 
         console.log("previous");
+        console.log(songs);
+
         let index = songs.indexOf(current_song.src.split("/").slice(-1)[0])
+        console.log(index);
 
         if ((index - 1) >= 0) {
 
@@ -237,10 +311,11 @@ async function main() {
 
         console.log("next");
 
-        let index = songs.indexOf(current_song.src.split("/").slice(-1)[0])
+        let index = songs.indexOf(current_song.src.split("/").slice(-1)[0]);
+        console.log(songs);
 
 
-        if ((index + 1) > length) {
+        if ((index + 1) < length) {
 
             play_music(songs[(index + 1)])
 
@@ -263,15 +338,7 @@ async function main() {
 
 
 
-    }) 
-
-
-    document.getElementsByClassName("song_card").forEach(e => {
-        e.addEventListener("click", async item => {
-            songs = await getsongs(`songe/${item.dataset.folder}`);
-
-        })
-    });
+    })
 
 
 }
