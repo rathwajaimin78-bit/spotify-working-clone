@@ -149,7 +149,7 @@ async function display_albums() {
         const e = array[index];
 
 
-        if (e.href.includes("%5Csongs%5C")) {
+        if (e.href.includes("%5Csongs%5C") && !e.href.includes(".htaccess")) {
             let folder
             folder = e.href.split("%5Csongs%5C")[1].replaceAll("/", "");
 
@@ -333,6 +333,13 @@ async function main() {
     document.getElementById("soundbar").addEventListener("change", (e) => {
         console.log("setting volume :", e.target.value, "%");
         current_song.volume = (e.target.value) / 100
+        if (current_song.volume > 0) {
+            document.getElementById("sound").getElementsByTagName("img")[0].src = "asstes/sound.svg";
+        }
+
+        if (current_song.volume == 0) {
+            document.getElementById("sound").getElementsByTagName("img")[0].src = "asstes/muted.svg";
+        }
 
 
 
