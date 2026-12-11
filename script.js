@@ -5,6 +5,7 @@ let current_song = new Audio();
 let songs;
 let current_folder;
 
+
 // geting controls
 let play_button = document.getElementById("play-pause");
 let previous = document.getElementById("previous");
@@ -16,8 +17,12 @@ let play_img = play_button.firstElementChild
 
 
 async function getsongs(folder) {
-    current_folder = folder;
-    let a = await fetch(`http://127.0.0.1:3000/songs/${current_folder}/`)
+    current_folder = folder.trim();
+
+    let link = (`http://127.0.0.1:3000/songs/${current_folder}/`)
+
+
+    let a = await fetch(link)
     let respons = await a.text()
 
 
@@ -33,7 +38,7 @@ async function getsongs(folder) {
     for (let index = 0; index < as.length; index++) {
         const element = as[index];
         if (element.href.endsWith(".mp3")) {
-            // console.log(element.href.split(`${current_folder}%5`)[1]);
+
 
             songs.push(element.href.split(`${current_folder}%5`)[1].replace("C", ""))
         }
@@ -84,7 +89,7 @@ async function getsongs(folder) {
 
     })
 
-
+    return songs
 
 }
 
@@ -144,49 +149,41 @@ async function display_albums() {
         const e = array[index];
 
 
-        if (e.href.includes("songs%5C")) {
+        if (e.href.includes("%5Csongs%5C")) {
+            let folder
+            folder = e.href.split("%5Csongs%5C")[1].replaceAll("/", "");
 
-            let folder = e.href.split("songs%5C")[1].replaceAll("/", "");
+
 
 
             //get metadata form folder
             let a = await fetch(`http://127.0.0.1:3000/songs/${folder}/info.json`)
             let respons = await a.json();
 
-
-
-
-
             // make albums cards
 
-            let card = `<div data-folder=${folder} class="song_card boder"><img src="/songs/${folder}/img.jpg" alt=""><div class="play"><img src="asstes/play.svg" alt=""></div><div class="info"><h3 class="song_name">${respons.title}</h3><h5 class="artiest_name">${respons.description}</h5></div></div>`
+            let card = `<div data-folder="${folder} "class="song_card boder"><img src="/songs/${folder}/img.jpg" alt=""><div class="play"><img src="asstes/play.svg" alt=""></div><div class="info"><h3 class="song_name">${respons.title}</h3><h5 class="artiest_name">${respons.description}</h5></div></div>`
 
             document.getElementsByClassName("list")[0].innerHTML = document.getElementsByClassName("list")[0].innerHTML + card;
 
         }
     }
 
+
     //loade playlist
-    let song_lib = Array.from(document.getElementsByClassName("song_card"))
-
-
-    for (let index = 0; index < song_lib.length; index++) {
-        const e = song_lib[index];
-
+    Array.from(document.getElementsByClassName("song_card")).forEach(e => {
         e.addEventListener("click", async item => {
 
 
             songs = await getsongs(`${item.currentTarget.dataset.folder}`);
-            console.log(songs);
-
-
-
 
 
 
         })
-    }
-    console.log(songs);
+
+    })
+
+
 
 
 }
@@ -204,7 +201,7 @@ async function main() {
 
     play_music(songs[0], true);
 
-    console.log("songs :", songs);
+
 
     //display albums
     display_albums()
@@ -288,10 +285,9 @@ async function main() {
     document.getElementById("previous").addEventListener("click", () => {
 
         console.log("previous");
-        console.log(songs);
 
         let index = songs.indexOf(current_song.src.split("/").slice(-1)[0])
-        console.log(index);
+
 
         if ((index - 1) >= 0) {
 
@@ -311,11 +307,13 @@ async function main() {
 
         console.log("next");
 
+
         let index = songs.indexOf(current_song.src.split("/").slice(-1)[0]);
-        console.log(songs);
 
 
-        if ((index + 1) < length) {
+
+
+        if ((index + 1) < songs.length) {
 
             play_music(songs[(index + 1)])
 
